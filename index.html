@@ -5,48 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portal SK Temelong</title>
 <style>
-:root{--biru:#1456a8;--tua:#0d3c78;--bg:#f4f7fb;--kad:#fff;--teks:#1b2433;--pudar:#5d687b;--garis:#dfe5ee}
-@media(prefers-color-scheme:dark){:root{--bg:#101826;--kad:#19243a;--teks:#eef2f9;--pudar:#a9b5ca;--garis:#2c3a55}}
+:root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--teks)}
-header{background:var(--tua);color:#fff;text-align:center;padding:32px 16px;border-bottom:5px solid #f2b705}
-header img{height:88px;max-width:100%;margin-bottom:10px}
-h1{margin:0;font-size:1.7rem}
-header p{margin:6px 0 0;opacity:.85}
-main{max-width:720px;margin:auto;padding:8px 16px 32px}
-h2{font-size:1rem;margin:24px 0 10px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-a{display:flex;gap:14px;align-items:center;padding:16px;background:var(--kad);border:1px solid var(--garis);border-radius:12px;color:inherit;text-decoration:none}
-a:hover,a:focus-visible{border-color:var(--biru);outline:2px solid var(--biru)}
-i{font-style:normal;font-size:1.8rem}
-b{display:block;font-size:1.05rem}
-small{color:var(--pudar);font-size:.85rem}
-footer{text-align:center;color:var(--pudar);font-size:.8rem;padding:0 16px 24px}
+body{margin:0;font-family:Segoe UI,system-ui,Arial,sans-serif;background:#eef2fb;color:#17213c}
+header{background:linear-gradient(120deg,#1b1f6b,#1f5fbf 55%,#0f9d9a);color:#fff;text-align:center;padding:44px 16px 96px}
+header img{display:block;margin:0 auto 14px;height:112px;max-width:100%;object-fit:contain}
+h1{margin:0;font-size:2.4rem}
+header p{display:inline-block;margin:12px 0 0;padding:7px 18px;border-radius:99px;background:#ffd45a;color:#1b1f4a;font-weight:600}
+main{max-width:900px;margin:-60px auto 0;padding:0 16px 36px}
+h2{font-size:1.05rem;margin:0 0 14px}
+main{display:flex;flex-direction:column;gap:18px}
+.s{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px #1b1f6b1a}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+a{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:16px;color:#fff;text-decoration:none;background:var(--c)}
+a:hover{filter:brightness(1.1)}
+a:focus-visible{outline:3px solid #17213c;outline-offset:2px}
+i{width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 4px 12px #0003;display:grid;place-items:center}
+svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+b{display:block;font-size:1.2rem}
+small{font-size:.9rem}
+footer{text-align:center;color:#545f7a;font-size:.8rem;padding:0 16px 24px}
 </style>
 </head>
 <body>
 <header>
 <img src="logo.png" alt="Logo SK Temelong" onerror="this.remove()">
 <h1>SK Temelong</h1>
-<p>Portal sistem sekolah</p>
+<p>Portal Digital Sistem Sekolah</p>
 </header>
 <main>
-<h2>Kurikulum dan panitia</h2>
+<section class="s">
+<h2>Kurikulum dan Panitia</h2>
 <div class="g">
-<a href="https://script.google.com/macros/s/AKfycbzedGzOvFKYm9zT6Tc45HlQDTDzFLJsr1CBrSjygTz3TUZtIejUVGlZjKtqQJswXAb7cA/exec" target="_blank" rel="noopener"><i aria-hidden="true">📚</i><span><b>e-PANDU</b><small>PANitia Digital Unggul: pengurusan panitia</small></span></a>
-<a href="https://sk-temelong.github.io/MMI-SK-Temelong/" target="_blank" rel="noopener"><i aria-hidden="true">⏱️</i><span><b>MMI</b><small>Dashboard Masa Instruksional</small></span></a>
+<a style="--c:#4338ca" href="https://script.google.com/macros/s/AKfycbzedGzOvFKYm9zT6Tc45HlQDTDzFLJsr1CBrSjygTz3TUZtIejUVGlZjKtqQJswXAb7cA/exec" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg></i><span><b>e-PANDU</b><small>PANitia Digital Unggul</small></span></a>
+<a style="--c:#0f766e" href="https://sk-temelong.github.io/MMI-SK-Temelong/" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg></i><span><b>MMI</b><small>Dashboard Masa Instruksional</small></span></a>
 </div>
+</section>
+<section class="s">
 <h2>Murid</h2>
 <div class="g">
-<a href="https://script.google.com/macros/s/AKfycbzjsmzt8NdsbJLNyAtW68gI8WshNRY1jX8RLuX1Axmx7YDQqnQgqFz_jsI4z3mtHLoabw/exec" target="_blank" rel="noopener"><i aria-hidden="true">🎒</i><span><b>e-Pengurusan HEM</b><small>Hal Ehwal Murid</small></span></a>
-<a href="https://script.google.com/macros/s/AKfycbxDImp2ZVNUBe-TEho4xeJhiQEECmHq09hbQIm9JZV9z7yDsPYlMpXgyvLM-gEa-Zvn/exec" target="_blank" rel="noopener"><i aria-hidden="true">🏅</i><span><b>e-KOKU</b><small>Pengurusan Kokurikulum</small></span></a>
+<a style="--c:#be185d" href="https://script.google.com/macros/s/AKfycbzjsmzt8NdsbJLNyAtW68gI8WshNRY1jX8RLuX1Axmx7YDQqnQgqFz_jsI4z3mtHLoabw/exec" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></i><span><b>e-Pengurusan HEM</b><small>Hal Ehwal Murid</small></span></a>
+<a style="--c:#b45309" href="https://script.google.com/macros/s/AKfycbxDImp2ZVNUBe-TEho4xeJhiQEECmHq09hbQIm9JZV9z7yDsPYlMpXgyvLM-gEa-Zvn/exec" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg></i><span><b>e-KOKU</b><small>Pengurusan Kokurikulum</small></span></a>
 </div>
-<h2>Guru dan pentadbiran</h2>
+</section>
+<section class="s">
+<h2>Guru dan Pentadbiran</h2>
 <div class="g">
-<a href="https://script.google.com/macros/s/AKfycbxDnLwI8ZUEHo9Js3DAWPy49NNfcE0o5XcPQZclBbowr4vHclqQctKfBowHRxxdvvp8IA/exec" target="_blank" rel="noopener"><i aria-hidden="true">🕘</i><span><b>e-HADIR</b><small>Kehadiran Guru dan Staf</small></span></a>
-<a href="https://script.google.com/macros/s/AKfycbzKAmoZ9CE__yVqCd4ypmdNZ9R5jobVsBDS-BRi3Ff8g15W-0GHG0dLYC0f21TG12C1gA/exec" target="_blank" rel="noopener"><i aria-hidden="true">🔎</i><span><b>e-Pemantauan WAYS</b><small>Sistem Pemantauan WAYS</small></span></a>
-<a href="https://script.google.com/macros/s/AKfycby9qWprSWS6orNFSM7dDdbxO5HqaQobVQNeLKPfxSzHOuXUlfD9qUrCDQUsE4St763LXw/exec" target="_blank" rel="noopener"><i aria-hidden="true">🗂️</i><span><b>e-PADU</b><small>Pengurusan Pentadbiran</small></span></a>
+<a style="--c:#1d4ed8" href="https://script.google.com/macros/s/AKfycbxDnLwI8ZUEHo9Js3DAWPy49NNfcE0o5XcPQZclBbowr4vHclqQctKfBowHRxxdvvp8IA/exec" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /></svg></i><span><b>e-HADIR</b><small>Kehadiran Guru dan Staf</small></span></a>
+<a style="--c:#7e22ce" href="https://script.google.com/macros/s/AKfycbzKAmoZ9CE__yVqCd4ypmdNZ9R5jobVsBDS-BRi3Ff8g15W-0GHG0dLYC0f21TG12C1gA/exec" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></svg></i><span><b>e-Pemantauan WAYS</b><small>Sistem Pemantauan WAYS</small></span></a>
+<a style="--c:#15803d" href="https://script.google.com/macros/s/AKfycby9qWprSWS6orNFSM7dDdbxO5HqaQobVQNeLKPfxSzHOuXUlfD9qUrCDQUsE4St763LXw/exec" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></i><span><b>e-PADU</b><small>Pengurusan Pentadbiran</small></span></a>
 </div>
+</section>
 </main>
 <footer>Sekolah Kebangsaan Temelong</footer>
 </body>
