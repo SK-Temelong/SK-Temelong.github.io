@@ -20,12 +20,12 @@ const hm=m=>((m/60|0)%12||12)+'.'+String(m%60).padStart(2,'0'),T=i=>hm(S[i])+'�
 // Rota PKS: [minggu 1&3, minggu 2&4], Isnin hingga Jumaat
 const R=[{'2 UTM':'Najiah,Fatimah,Fadli,Amirah,Syuhadah','3 USM':'Harnita,Wajihah,Hafizah,Zulhakim,Rohanom','4 UPM':'Rohanom,Fadli,Najiah,Harnita,Zainudi','5 UKM':'Fadli,Zulhakim,Zainudi,Ammar,Ruzaimah','6 UM':'Ruzaimah,Harnita,Fatimah,Rohanom,Hafizah'},
 {'2 UTM':'Rohanom,Harnita,Hafizah,Zulhakim,Ruzaimah','3 USM':'Najiah,Fadli,Fatimah,Amirah,Zainudi','4 UPM':'Ruzaimah,Fatimah,Fadli,Harnita,Syuhadah','5 UKM':'Harnita,Wajihah,Ruzaimah,Rohanom,Hafizah','6 UM':'Fadli,Zulhakim,Zainudi,Ammar,Rohanom'}];
-const nice=n=>n.replace(/\(.*\)/,'').trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+const nice=n=>n.replace(/\(.*\)/,'').trim();
 function cell(g,d,i){if(i==5)return'REHAT';const v=g.j[D[d]][i];if(i!=4)return v;
  const r=R.map(w=>Object.keys(w).filter(k=>g.n.includes(w[k].split(',')[d].toUpperCase())).join(', '));
  if(!r[0]&&!r[1])return v;return(v&&v!='PKS'?v+' · ':'')+'PKS M1&3: '+(r[0]||'-')+' / M2&4: '+(r[1]||'-')}
 const classes=['1 UUM','2 UTM','3 USM','4 UPM','5 UKM','6 UM'];
-function kelas(c,d,i){if(i==5)return'REHAT';const a=G.filter(g=>g.j[D[d]][i].includes(c)).map(g=>g.j[D[d]][i].replace(c,'').trim()+' ('+nice(g.n).split(/ Bint?i? /)[0]+')');
+function kelas(c,d,i){if(i==5)return'REHAT';const a=G.filter(g=>g.j[D[d]][i].includes(c)).map(g=>g.j[D[d]][i].replace(c,'').trim()+' ('+nice(g.n).split(/ BI(?:N|NTI) /)[0]+')');
  if(i==4){const p=R.map(w=>w[c]?w[c].split(',')[d]:'');if(p[0])return'PKS: '+p[0]+' / '+p[1]}return a.join(' + ')}
 let store={};try{store=JSON.parse(localStorage.jw||'{}')}catch(e){}
 const now=new Date(),td=now.getDay()-1,mins=now.getHours()*60+now.getMinutes();
@@ -48,7 +48,7 @@ function draw(){try{localStorage.jw=JSON.stringify({tab,g})}catch(e){}
   else if(x){btn($('ctl'),'Cetak',0,()=>setTimeout(print,100));const n={};D.forEach(d=>x.j[d].forEach((v,i)=>{if(v&&i!=4)n[v]=(n[v]||0)+1}));
    h=grid(nice(x.n),(d,i)=>cell(x,d,i))+'<h3>Ringkasan seminggu (tidak termasuk slot PKS)</h3><div class="w"><table><tr><th>Mata pelajaran / kelas</th><th>Waktu</th><th>Jam</th></tr>'+Object.entries(n).map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+b/2+'</td></tr>').join('')+'</table></div><div class="sah"><div>Tandatangan Guru:<br><br><br>........................................<br><b>'+x.n.replace(/\s*\(.*\)/,'')+'</b></div><div>Disahkan oleh:<br><br><br>........................................<br>'+(x.n.includes('(GURU BESAR)')?'<b>Guru Kanan Pentadbiran</b>':'<b>'+G.find(y=>y.n.includes('(GURU BESAR)')).n.replace(/\s*\(.*\)/,'')+'</b><br>Guru Besar')+'</div></div>'}}
  else if(tab=='Keseluruhan'){sel(D,hw,v=>hw=v);['Guru','Kelas'].forEach(t=>btn($('ctl'),'Semua '+t,t==view,()=>view=t));btn($('ctl'),'Cetak',0,()=>setTimeout(print,100));
-  const rows=view=='Guru'?G.map(x=>[nice(x.n).split(/ Bint?i? /)[0],i=>cell(x,hw,i)]):classes.map(c=>[c,i=>kelas(c,hw,i)]);
+  const rows=view=='Guru'?G.map(x=>[nice(x.n).split(/ BI(?:N|NTI) /)[0],i=>cell(x,hw,i)]):classes.map(c=>[c,i=>kelas(c,hw,i)]);
   h='<h2>Jadual Keseluruhan · '+D[hw]+'</h2><div class="w"><table><tr><th>'+view+'</th>'+S.slice(0,13).map((s,i)=>'<th>'+(i==4?'Slot':i<4?i+1:i)+'<br><small>'+T(i)+'</small></th>').join('')+'</tr>'+rows.map(([n,f])=>'<tr><th>'+n+'</th>'+S.slice(0,13).map((s,i)=>'<td class="'+(i==5?'r':isNow(hw,i))+'">'+f(i)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
  else if(tab=='Kelas'){sel(classes,k,v=>k=v);btn($('ctl'),'Cetak',0,()=>setTimeout(print,100));h=grid('Tahun '+classes[k],(d,i)=>kelas(classes[k],d,i))}
  else{pilihTarikh();const day=hari();sel(S.slice(0,13).map((s,i)=>(i==4?'Slot PKS':i==5?'Rehat':'Waktu '+(i<4?i+1:i))+' ('+T(i)+')'),per,v=>per=v);
