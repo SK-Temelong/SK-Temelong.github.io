@@ -54,7 +54,7 @@ function draw(){try{localStorage.jw=JSON.stringify({tab,g})}catch(e){}
  else{pilihTarikh();const day=hari();sel(S.slice(0,13).map((s,i)=>(i==4?'Slot PKS':i==5?'Rehat':'Waktu '+(i<4?i+1:i))+' ('+T(i)+')'),per,v=>per=v);
   const load=x=>x.j[D[day]||'ISNIN'].filter((v,i)=>v&&i!=4&&v!='PERHIMPUNAN').length;
   const free=per==5||!sekolah()?[]:G.filter(x=>!cell(x,day,per)).sort((a,b)=>load(a)-load(b));
-  h=!sekolah()?'<h2>'+label()+'</h2><p>Tiada persekolahan pada hari ini.</p>':per==5?'<p>Waktu rehat.</p>':'<p>'+label()+'</p><h2>'+free.length+' guru berkelapangan</h2>'+free.map(x=>'<div class="c"><span>Mengajar '+load(x)+' waktu hari ini</span><b>'+nice(x.n)+'</b></div>').join('')}
+  h=!sekolah()?'<h2>'+label()+'</h2><p>Tiada persekolahan pada hari ini.</p>':per==5?'<p>Waktu rehat.</p>':'<p>'+label()+'</p><h2>Guru Tidak Mengajar pada Waktu Ini: '+free.length+' orang</h2>'+free.map(x=>'<div class="c"><span>Jumlah waktu mengajar: '+load(x)</span><b>'+nice(x.n)+'</b></div>').join('')}
  $('out').innerHTML=h}
 draw();setInterval(()=>{location.reload()},6e5);
 </script></body></html>
