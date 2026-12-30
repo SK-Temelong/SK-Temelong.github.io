@@ -1,15 +1,15 @@
-<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jadual Waktu 2027 · SK Temelong</title><style>
-body{margin:0;font-family:Segoe UI,system-ui,Arial,sans-serif;background:#eef2fb;color:#17213c}
-header{background:#0b2a6f;color:#fff;padding:14px 16px}header a{color:#ffd45a;float:right}h1{margin:0;font-size:1.25rem}
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14284B"><title>Jadual Waktu 2027 · SK Temelong</title><style>
+body{margin:0;font-family:Segoe UI,system-ui,Arial,sans-serif;background:#F5F6F8;color:#1F2937}
+header{background:#14284B;color:#fff;padding:14px 16px}header a{color:#D9B466;float:right}h1{margin:0;font-size:1.25rem}
 main{max-width:1100px;margin:auto;padding:12px}
-button,select{font:inherit;padding:10px 14px;border:1px solid #c3cbe0;border-radius:10px;background:#fff;color:inherit;max-width:100%}
-button.on{background:#0b2a6f;color:#fff}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.c{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:14px}.c span{min-width:105px;color:#545f7a}
-.now{outline:3px solid #e8a200;background:#fff6d6}
+button,select{font:inherit;padding:10px 14px;border:1px solid #DDE1E8;border-radius:10px;background:#fff;color:inherit;max-width:100%}
+button.on{background:#14284B;color:#fff}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.c{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:14px}.c span{min-width:105px;color:#6B7280}
+.now{outline:3px solid #D9B466;background:#FBF5E7}
 .w{overflow-x:auto;background:#fff;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:.82rem;text-align:center}
-td,th{border:1px solid #c3cbe0;padding:8px 4px;min-width:56px}.r{background:#e4e7ef;color:#545f7a}
+td,th{border:1px solid #DDE1E8;padding:8px 4px;min-width:56px}.r{background:#ECEEF2;color:#6B7280}
 @media print{header a,.bar{display:none}.w{overflow:visible}table{font-size:.65rem}td,th{min-width:0}body{background:#fff}@page{size:landscape}}
-header{text-align:center}header img{display:block;margin:0 auto 8px;height:84px;filter:drop-shadow(0 0 2px #fff)}header p{margin:4px 0 0;color:#ffd45a}input{font:inherit;padding:9px 12px;border:1px solid #c3cbe0;border-radius:10px}
+header{text-align:center}header img{display:block;margin:0 auto 8px;height:84px;filter:drop-shadow(0 0 2px #fff)}header p{margin:4px 0 0;color:#D9B466}input{font:inherit;padding:9px 12px;border:1px solid #DDE1E8;border-radius:10px}
 @media print{header img{height:60px}header{color:#000}header p{color:#000}}
 .sah{display:flex;justify-content:space-between;gap:16px;margin-top:28px;text-align:center}
 @media print{.now{outline:0;background:none}@page{size:A4 landscape;margin:0}body{padding:8mm 10mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}header{background:none;padding:0}header img{height:52px;margin-bottom:2px}h1{font-size:1.05rem}header p{margin:0}main{padding:0;max-width:none}h2{font-size:1rem;margin:6px 0}h3{font-size:.85rem;margin:6px 0}td,th{padding:2px 3px;font-size:.65rem;line-height:1.2}.sah{margin-top:10px;font-size:.75rem;break-inside:avoid}}
@@ -42,7 +42,7 @@ const isNow=(d,i)=>d==td&&mins>=S[i]&&mins<S[i+1]?'now':'';
 function grid(title,fn){let h='<h2>'+title+'</h2><div class="w"><table><tr><th>Hari</th>'+S.slice(0,13).map((s,i)=>'<th>'+(i==4?'Slot':i<4?i+1:i)+'<br><small>'+T(i)+'</small></th>').join('')+'</tr>';
  D.forEach((n,d)=>{h+='<tr><th>'+n+'</th>'+S.slice(0,13).map((s,i)=>'<td class="'+(i==5?'r':isNow(d,i))+'">'+fn(d,i)+'</td>').join('')+'</tr>'});return h+'</table></div>'}
 function draw(){try{localStorage.jw=JSON.stringify({tab,g})}catch(e){}
- $('tabs').innerHTML=$('ctl').innerHTML='';['Jadual Harian','Jadual Peribadi','Keseluruhan','Kelas','Siapa kosong'].forEach(t=>btn($('tabs'),t,t==tab,()=>tab=t));let h='';
+ $('tabs').innerHTML=$('ctl').innerHTML='';['Jadual Harian','Jadual Peribadi','Keseluruhan','Kelas','Ketersediaan Guru'].forEach(t=>btn($('tabs'),t,t==tab,()=>tab=t));let h='';
  if(tab=='Jadual Harian'||tab=='Jadual Peribadi'){sel(['Pilih nama anda',...G.map(x=>nice(x.n))],G.findIndex(x=>x.n==g)+1,v=>g=v?G[v-1].n:'');const x=G.find(y=>y.n==g);
   if(x&&tab=='Jadual Harian'){pilihTarikh();const day=hari();h=!sekolah()?'<h2>'+label()+'</h2><p>Tiada persekolahan pada hari ini.</p>':'<h2>'+nice(x.n)+'</h2><p>'+label()+'</p>'+S.slice(0,13).map((s,i)=>'<div class="c '+(date==iso(now)?isNow(day,i):'')+'"><span>'+T(i)+'</span><b>'+(cell(x,day,i)||'—')+'</b></div>').join('')}
   else if(x){btn($('ctl'),'Cetak',0,()=>setTimeout(print,100));const n={};D.forEach(d=>x.j[d].forEach((v,i)=>{if(v&&i!=4)n[v]=(n[v]||0)+1}));
@@ -52,9 +52,9 @@ function draw(){try{localStorage.jw=JSON.stringify({tab,g})}catch(e){}
   h='<h2>Jadual Keseluruhan · '+D[hw]+'</h2><div class="w"><table><tr><th>'+view+'</th>'+S.slice(0,13).map((s,i)=>'<th>'+(i==4?'Slot':i<4?i+1:i)+'<br><small>'+T(i)+'</small></th>').join('')+'</tr>'+rows.map(([n,f])=>'<tr><th>'+n+'</th>'+S.slice(0,13).map((s,i)=>'<td class="'+(i==5?'r':isNow(hw,i))+'">'+f(i)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
  else if(tab=='Kelas'){sel(classes,k,v=>k=v);btn($('ctl'),'Cetak',0,()=>setTimeout(print,100));h=grid('Tahun '+classes[k],(d,i)=>kelas(classes[k],d,i))}
  else{pilihTarikh();const day=hari();sel(S.slice(0,13).map((s,i)=>(i==4?'Slot PKS':i==5?'Rehat':'Waktu '+(i<4?i+1:i))+' ('+T(i)+')'),per,v=>per=v);
-  const load=x=>x.j[D[day]||'ISNIN'].filter((v,i)=>v&&i!=4).length;
+  const load=x=>x.j[D[day]||'ISNIN'].filter((v,i)=>v&&i!=4&&v!='PERHIMPUNAN').length;
   const free=per==5||!sekolah()?[]:G.filter(x=>!cell(x,day,per)).sort((a,b)=>load(a)-load(b));
-  h=!sekolah()?'<h2>'+label()+'</h2><p>Tiada persekolahan pada hari ini.</p>':per==5?'<p>Waktu rehat.</p>':'<p>'+label()+'</p><h2>'+free.length+' guru kosong</h2>'+free.map(x=>'<div class="c"><span>'+load(x)+' waktu hari ini</span><b>'+nice(x.n)+'</b></div>').join('')}
+  h=!sekolah()?'<h2>'+label()+'</h2><p>Tiada persekolahan pada hari ini.</p>':per==5?'<p>Waktu rehat.</p>':'<p>'+label()+'</p><h2>'+free.length+' guru berkelapangan</h2>'+free.map(x=>'<div class="c"><span>Mengajar '+load(x)+' waktu hari ini</span><b>'+nice(x.n)+'</b></div>').join('')}
  $('out').innerHTML=h}
 draw();setInterval(()=>{location.reload()},6e5);
 </script></body></html>
